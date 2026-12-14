@@ -1,0 +1,65 @@
+<html>
+<head>
+  <title> HTML FILE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Heading</h1>
+  <p> This is an exanple program</p>
+
+  <h2>Addition of Two Numbers</h2>
+
+  <label for="num1">Enter first number:</label>
+  <input type="number" id="num1" step="any" placeholder="First number">
+
+  <br><br>
+
+  <label for="num2">Enter second number:</label>
+  <input type="number" id="num2" step="any" placeholder="Second number">
+
+  <br><br>
+
+  <button onclick="addNumbers()">Add</button>
+
+  <p id="result">Result will be displayed here.</p>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <script>
+    // Load Python (Pyodide) in the browser.
+    const pyodideReady = loadPyodide();
+
+    async function addNumbers()
+    {
+      const firstValue = document.getElementById("num1").value;
+      const secondValue = document.getElementById("num2").value;
+
+      if (firstValue === "" || secondValue === "")
+      {
+        document.getElementById("result").textContent =
+          "Please enter both numbers.";
+        return;
+      }
+
+      const a = Number(firstValue);
+      const b = Number(secondValue);
+
+      if (!Number.isFinite(a) || !Number.isFinite(b))
+      {
+        document.getElementById("result").textContent =
+          "Please enter valid numbers.";
+        return;
+      }
+
+      const pyodide = await pyodideReady;
+
+      pyodide.globals.set("a", a);
+      pyodide.globals.set("b", b);
+
+      const sum = pyodide.runPython("a + b");
+
+      document.getElementById("result").textContent =
+        "Addition = " + sum;
+    }
+  </script>
+</body>
+<html>
