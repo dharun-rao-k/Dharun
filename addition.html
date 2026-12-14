@@ -1,0 +1,30 @@
+<html>
+<head>
+  <title> HTML FILE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Heading</h1>
+  <p> This is an exanple program</p>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <script>
+    async function addNumbers()
+    {
+      let pyodide = await loadPyodide();
+
+      let a = Number(prompt("Enter first number:"));
+      let b = Number(prompt("Enter second number:"));
+
+      pyodide.globals.set("a", a);
+      pyodide.globals.set("b", b);
+
+      let result = pyodide.runPython("a + b");
+
+      alert("Addition = " + result);
+    }
+
+    addNumbers();
+  </script>
+</body>
+<html>
